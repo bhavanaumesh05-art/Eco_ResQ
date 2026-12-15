@@ -1,0 +1,369 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    font-family: 'Inter', sans-serif;
+    color: #ffffff;
+    background: #10191e;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#game-container {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+}
+
+#game-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* OPENING AND MISSION SCREENS */
+
+#opening-screen,
+#mission-screen,
+#completion-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background:
+        linear-gradient(110deg, rgba(5, 15, 20, .97), rgba(5, 15, 20, .72)),
+        radial-gradient(circle at 80% 30%, #365b60, #10191e);
+}
+
+.screen-content {
+    width: min(900px, 100%);
+    text-align: center;
+}
+
+.game-eyebrow {
+    color: #e6bd70;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    margin-bottom: 22px;
+}
+
+.game-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(65px, 12vw, 125px);
+    font-weight: 900;
+    line-height: .85;
+    letter-spacing: -3px;
+    text-transform: uppercase;
+}
+
+.game-title span {
+    display: block;
+    color: #e8bc6d;
+}
+
+.game-subtitle {
+    margin: 25px auto 35px;
+    max-width: 540px;
+    color: #bdcbd0;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* BUTTONS */
+
+.game-button {
+    min-width: 210px;
+    padding: 17px 27px;
+    border: 1px solid #eac77e;
+    background: #eac77e;
+    color: #172127;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.game-button:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+    transform: translateY(-3px);
+}
+
+button {
+    font-family: 'Inter', sans-serif;
+}
+
+/* MISSION SELECTION */
+
+.mission-heading {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(40px, 7vw, 75px);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.mission-description {
+    color: #b7c5ca;
+    font-size: 13px;
+    margin-bottom: 35px;
+}
+
+.mission-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: min(760px, 100%);
+    margin: auto;
+}
+
+.mission-card {
+    min-height: 240px;
+    padding: 28px;
+    text-align: left;
+    border: 1px solid rgba(255,255,255,.18);
+    background: rgba(255,255,255,.06);
+    color: white;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.mission-card:hover {
+    transform: translateY(-5px);
+    border-color: #eac77e;
+    background: rgba(255,255,255,.12);
+}
+
+.mission-card h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.mission-card p {
+    color: #c0cdd0;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.mission-card .mission-number {
+    display: block;
+    color: #eac77e;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+/* GAME HUD */
+
+#game-interface {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+}
+
+#game-interface button {
+    pointer-events: auto;
+}
+
+#mission-name {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    padding: 13px 18px;
+    background: rgba(5, 17, 24, .85);
+    border-left: 3px solid #eac77e;
+    color: #f1d293;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+#score {
+    position: absolute;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 13px 20px;
+    background: rgba(5, 17, 24, .85);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+#progress {
+    position: absolute;
+    top: 78px;
+    left: 25px;
+    padding: 12px 16px;
+    background: rgba(5, 17, 24, .8);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+#objective-title {
+    position: absolute;
+    left: 25px;
+    bottom: 125px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 30px;
+    text-transform: uppercase;
+    text-shadow: 0 3px 10px #000;
+}
+
+#objective-description {
+    position: absolute;
+    left: 25px;
+    bottom: 95px;
+    max-width: 360px;
+    color: #e0e5e5;
+    font-size: 11px;
+    line-height: 1.6;
+    text-shadow: 0 2px 5px #000;
+}
+
+/* MESSAGE */
+
+#message {
+    position: absolute;
+    left: 50%;
+    bottom: 35px;
+    transform: translateX(-50%);
+    width: min(500px, 90%);
+    padding: 15px 20px;
+    background: rgba(5, 17, 24, .9);
+    border: 1px solid rgba(234,199,126,.45);
+    color: #f3d89e;
+    font-size: 10px;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 1.3px;
+    line-height: 1.6;
+}
+
+/* RESOURCE SELECTION */
+
+#rescue-tools,
+#waste-tools {
+    position: absolute;
+    right: 25px;
+    bottom: 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 185px;
+    padding: 14px;
+    background: rgba(5, 17, 24, .9);
+    border: 1px solid rgba(255,255,255,.14);
+}
+
+#rescue-tools button,
+#waste-tools button {
+    padding: 12px;
+    border: 1px solid rgba(255,255,255,.15);
+    background: rgba(255,255,255,.06);
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+#rescue-tools button:hover,
+#rescue-tools button.selected {
+    background: #eac77e;
+    border-color: #eac77e;
+    color: #172127;
+}
+
+#selected-tool,
+#carried-item {
+    color: #f1d293;
+    font-size: 9px;
+    line-height: 1.7;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* COMPLETION */
+
+#completion-screen {
+    background: rgba(5, 15, 20, .96);
+}
+
+#completion-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(48px, 9vw, 90px);
+    color: #eac77e;
+    text-transform: uppercase;
+}
+
+#completion-description {
+    color: #c2d0d2;
+    margin: 20px auto 30px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 700px) {
+    .mission-options {
+        grid-template-columns: 1fr;
+    }
+
+    .mission-card {
+        min-height: 150px;
+    }
+
+    #score {
+        top: 75px;
+    }
+
+    #rescue-tools,
+    #waste-tools {
+        right: 10px;
+        bottom: 100px;
+        width: 145px;
+    }
+
+    #objective-title {
+        bottom: 155px;
+        font-size: 23px;
+    }
+
+    #objective-description {
+        bottom: 125px;
+        max-width: 200px;
+        font-size: 9px;
+    }
+
+    #message {
+        bottom: 15px;
+        font-size: 9px;
+    }
+}

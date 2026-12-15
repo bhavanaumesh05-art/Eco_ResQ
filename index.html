@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07121c">
+    <title>RESCUE & RESTORE | Riverton City</title>
+    <link rel="stylesheet" href="/src/style.css">
+</head>
+
+<body>
+
+    <!-- 3D GAME WORLD -->
+    <div id="game-container"></div>
+
+    <!-- OPENING SCREEN -->
+    <div id="opening-screen">
+        <div class="opening-content screen-content">
+
+            <div class="eyebrow game-eyebrow">
+                A HUMANITY XP EXPERIENCE
+            </div>
+
+            <h1 class="game-title">
+                RESCUE <span>&</span><br>RESTORE
+            </h1>
+
+            <p class="game-subtitle">
+                One city. Two crises. One hero.
+            </p>
+
+            <div class="opening-description">
+                A devastating flood has hit Riverton.
+                Rescue the people, then restore the city
+                by cleaning and sorting its waste.
+            </div>
+
+            <button id="begin-button" class="game-button">
+                ENTER THE CITY <span>→</span>
+            </button>
+
+            <div class="footer-text">
+                RIVERTON CITY · EMERGENCY RESPONSE DIVISION
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- MISSION SELECTION SCREEN -->
+    <div id="mission-screen" class="hidden">
+
+        <div class="screen-content">
+
+            <div class="mission-heading">
+                YOUR MISSION
+            </div>
+
+            <h2>Choose where to begin</h2>
+
+            <p class="mission-description">
+                Every decision matters. Your city needs you.
+            </p>
+
+            <div class="mission-cards mission-options">
+
+                <!-- FLOOD MISSION -->
+                <button class="mission-card" id="flood-button">
+
+                    <span class="mission-number">
+                        MISSION 01
+                    </span>
+
+                    <strong>FLOOD RESCUE</strong>
+
+                    <span class="mission-description">
+                        Choose the right resources to save
+                        people trapped by the flood.
+                    </span>
+
+                    <span class="mission-action">
+                        START RESCUE →
+                    </span>
+
+                </button>
+
+
+                <!-- WASTE MISSION -->
+                <button class="mission-card" id="waste-button">
+
+                    <span class="mission-number">
+                        MISSION 02
+                    </span>
+
+                    <strong>WASTE WARRIOR</strong>
+
+                    <span class="mission-description">
+                        Explore the streets, collect waste
+                        and sort it into the correct bins.
+                    </span>
+
+                    <span class="mission-action">
+                        CLEAN THE CITY →
+                    </span>
+
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- MAIN GAME INTERFACE -->
+    <div id="game-interface" class="hidden">
+
+        <!-- TOP BAR -->
+        <header class="top-bar">
+
+            <div class="logo">
+                RESCUE <span>&</span> RESTORE
+            </div>
+
+            <div id="mission-name">
+                FLOOD RESCUE
+            </div>
+
+            <div id="score">
+                SCORE: 0
+            </div>
+
+        </header>
+
+
+        <!-- OBJECTIVE PANEL -->
+        <section class="objective-panel">
+
+            <div class="panel-label">
+                CURRENT OBJECTIVE
+            </div>
+
+            <h2 id="objective-title">
+                Save the survivors
+            </h2>
+
+            <p id="objective-description">
+                Reach the emergency locations and choose
+                the correct rescue resource.
+            </p>
+
+            <div id="progress">
+                SURVIVORS RESCUED: 0 / 4
+            </div>
+
+        </section>
+
+
+        <!-- FLOOD RESCUE TOOLS -->
+        <section id="rescue-tools" class="action-panel">
+
+            <div class="panel-label">
+                SELECT RESCUE RESOURCE
+            </div>
+
+            <div class="tool-buttons">
+
+                <button data-tool="boat">
+                    BOAT
+                </button>
+
+                <button data-tool="helicopter">
+                    HELICOPTER
+                </button>
+
+                <button data-tool="medical">
+                    MEDICAL TEAM
+                </button>
+
+            </div>
+
+            <div id="selected-tool">
+                SELECT A RESOURCE
+            </div>
+
+        </section>
+
+
+        <!-- WASTE SORTING TOOLS -->
+        <section id="waste-tools" class="action-panel hidden">
+
+            <div class="panel-label">
+                WASTE SORTING GUIDE
+            </div>
+
+            <div class="waste-guide">
+
+                <span>1 · WET</span>
+                <span>2 · DRY</span>
+                <span>3 · E-WASTE</span>
+                <span>4 · GLASS</span>
+
+            </div>
+
+            <div id="carried-item">
+                YOU ARE NOT CARRYING ANY WASTE
+            </div>
+
+        </section>
+
+
+        <!-- GAME FEEDBACK -->
+        <div id="message"></div>
+
+
+        <!-- PLAYER CONTROLS -->
+        <div class="controls">
+            W A S D — MOVE
+            &nbsp; | &nbsp;
+            MOUSE — LOOK
+            &nbsp; | &nbsp;
+            SHIFT — RUN
+            &nbsp; | &nbsp;
+            E — INTERACT
+        </div>
+
+    </div>
+
+
+    <!-- MISSION COMPLETION SCREEN -->
+    <div id="completion-screen" class="hidden">
+
+        <div class="completion-content screen-content">
+
+            <div class="eyebrow game-eyebrow">
+                MISSION REPORT
+            </div>
+
+            <h2 id="completion-title">
+                CITY RESTORED
+            </h2>
+
+            <p id="completion-description"></p>
+
+            <button id="back-button" class="game-button">
+                RETURN TO MISSION SELECT
+            </button>
+
+        </div>
+    </div>
+
+
+    <!-- GAME SCRIPT -->
+    <script type="module" src="/src/main.js"></script>
+
+</body>
+</html>
